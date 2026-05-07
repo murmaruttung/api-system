@@ -1,0 +1,16 @@
+# API Directory .htaccess
+RewriteEngine On
+
+# Semua request ke API directory di-route ke index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Hanya izinkan POST, GET, PUT, DELETE, PATCH
+RewriteCond %{REQUEST_METHOD} !^(POST|GET|PUT|DELETE|PATCH|OPTIONS)$
+RewriteRule .* - [F,L]
+
+# Set JSON response default
+<IfModule mod_headers.c>
+    Header always set Content-Type "application/json; charset=UTF-8"
+</IfModule>
